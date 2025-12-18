@@ -94,4 +94,4 @@ app.get("/init", async (req, res) => {
     }
   ]);
   res.send("Initialized memes. Go to /");
-});
+});  
