@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Meme Caption Voting</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      /* soft gradient background */
+      background: linear-gradient(135deg, #1f2933, #111827);
+      color: #f9fafb;
+    }
+
+    h1 {
+      background: linear-gradient(90deg, #111827, #1f2933);
+      color: #f9fafb;
+      padding: 20px 0;
+      margin: 0 0 10px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      margin-top: 10px;
+      color: #e5e7eb;
+    }
+
+    .top-buttons {
+      margin-bottom: 10px;
+    }
+
+    .top-buttons button {
+      margin: 0 5px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 20px;
+      background: #f97316;
+      color: #111827;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .top-buttons button:hover {
+      background: #fb923c;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    #memeForm {
+      margin: 10px auto 20px;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      width: 340px;
+      max-width: 95%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(6px);
+    }
+
+    #memeForm input {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    #memeForm input::placeholder {
+      color: #6b7280;
+    }
+
+    #memeForm button {
+      margin-top: 10px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #022c22;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    #memeForm button:hover {
+      background: #4ade80;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.6);
+    }
+
+    #captions {
+      margin: 20px auto 40px;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      justify-items: center;
+      padding: 0 10px 40px;
+    }
+
+    .caption {
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      width: 260px;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease;
+    }
+
+    .caption:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      border-color: #f97316;
+    }
+
+    .caption img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+
+    .caption h3 {
+      margin: 6px 0 4px 0;
+      font-size: 16px;
+      color: #f9fafb;
+    }
+
+    .caption p {
+      margin: 2px 0;
+      color: #d1d5db;
+      font-size: 13px;
+    }
+
+    .caption p span.label {
+      color: #9ca3af;
+      font-weight: normal;
+    }
+
+    .caption button {
+      margin-top: 6px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 999px;
+      background: #3b82f6;
+      color: #f9fafb;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .caption button:hover:not(:disabled) {
+      background: #60a5fa;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(59, 130, 246, 0.7);
+    }
+
+    .caption button:disabled {
+      background: #6b7280;
+      box-shadow: none;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>😄 Meme Caption Voting 🎉</h1>
+
+  <div class="top-buttons">
+    <button onclick="location.href='/leaderboard.html'">View Leaderboard 🏆</button>
+  </div>
+
+  <h2>Post your meme</h2>
+  <form id="memeForm">
+    <input type="text" id="nameInput" placeholder="Your name" required />
+    <input type="text" id="captionInput" placeholder="Funny caption" required />
+    <input type="text" id="imageInput" placeholder="Image URL (https://...)" required />
+    <button type="submit">Post Meme</button>
+  </form>
+
+  <div id="captions"></div>
+
+  <script>
+    function getLikedSet() {
+      const raw = localStorage.getItem("likedMemes");
+      if (!raw) return new Set();
+      return new Set(JSON.parse(raw));
+    }
+
+    function saveLikedSet(set) {
+      localStorage.setItem("likedMemes", JSON.stringify([...set]));
+    }
+
+    async function loadMemes() {
+      const res = await fetch("/api/memes");
+      const memes = await res.json();
+
+      const liked = getLikedSet();
+      const container = document.getElementById("captions");
+      container.innerHTML = "";
+
+      memes.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "caption";
+        const imageUrl = m.imageUrl || "https://i.imgflip.com/30b1gx.jpg";
+        const likedThis = liked.has(String(m._id));
+        div.innerHTML = `
+          <img src="${imageUrl}" class="meme" />
+          <h3>${m.caption}</h3>
+          <p><span class="label">By:</span> ${m.author || "Anonymous"}</p>
+          <p><span class="label">Likes:</span> ${m.votes}</p>
+          <button onclick="likeMeme('${m._id}')" ${likedThis ? "disabled" : ""}>
+            ${likedThis ? "Liked ✅" : "Like 🔥"}
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function likeMeme(id) {
+      const liked = getLikedSet();
+      if (liked.has(id)) {
+        alert("You already liked this meme!");
+        return;
+      }
+      await fetch(`/api/vote/${id}`, { method: "POST" });
+      liked.add(id);
+      saveLikedSet(liked);
+      loadMemes();
+    }
+
+    document.getElementById("memeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = document.getElementById("nameInput").value.trim();
+      const caption = document.getElementById("captionInput").value.trim();
+      const imageUrl = document.getElementById("imageInput").value.trim();
+      if (!author || !caption || !imageUrl) return;
+
+      await fetch("/api/memes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ author, caption, imageUrl })
+      });
+
+      document.getElementById("nameInput").value = "";
+      document.getElementById("captionInput").value = "";
+      document.getElementById("imageInput").value = "";
+      loadMemes();
+    });
+
+    loadMemes();
+  </script>
+</body>
+</html>

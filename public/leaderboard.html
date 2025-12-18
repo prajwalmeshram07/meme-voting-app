@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Meme Leaderboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 35%, #0b1120 70%, #020617 100%);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      color: #e5e7eb;
+    }
+
+    h1 {
+      background: linear-gradient(90deg, #111827, #1f2937);
+      color: #f9fafb;
+      padding: 20px 0;
+      margin: 0 0 10px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    a.back {
+      display: inline-block;
+      margin: 12px;
+      text-decoration: none;
+      color: #38bdf8;
+      font-size: 14px;
+      transition: color 0.15s ease;
+    }
+
+    a.back:hover {
+      color: #7dd3fc;
+    }
+
+    .table-wrapper {
+      margin: 20px auto 40px;
+      width: 90%;
+      max-width: 800px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #e5e7eb;
+    }
+
+    thead {
+      background: linear-gradient(90deg, #0f172a, #1f2937);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      font-weight: 600;
+      color: #cbd5f5;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: rgba(17, 24, 39, 0.9);
+    }
+
+    tbody tr:hover {
+      background: rgba(30, 64, 175, 0.45);
+    }
+
+    td.rank {
+      font-weight: 700;
+      color: #f97316;
+    }
+
+    td.likes {
+      font-weight: 600;
+      color: #22c55e;
+    }
+
+    .empty {
+      padding: 20px;
+      font-size: 14px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏆 Meme Leaderboard</h1>
+  <a href="/" class="back">← Back to voting</a>
+
+  <div class="table-wrapper">
+    <table id="board">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Caption</th>
+          <th>By</th>
+          <th>Likes</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="emptyMessage" class="empty" style="display:none;">
+      No memes yet. Go back and add some memes!
+    </div>
+  </div>
+
+  <script>
+    async function loadLeaderboard() {
+      const res = await fetch("/api/leaderboard");
+      const memes = await res.json();
+      const tbody = document.querySelector("#board tbody");
+      const emptyMessage = document.getElementById("emptyMessage");
+      tbody.innerHTML = "";
+
+      if (!memes.length) {
+        emptyMessage.style.display = "block";
+        return;
+      } else {
+        emptyMessage.style.display = "none";
+      }
+
+      memes.forEach((m, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="rank">${index + 1}</td>
+          <td>${m.caption}</td>
+          <td>${m.author || "Anonymous"}</td>
+          <td class="likes">${m.votes}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    loadLeaderboard();
+  </script>
+</body>
+</html>
+
